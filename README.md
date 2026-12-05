@@ -17,9 +17,9 @@ one-minute reopen grace period until it gets closed for real:
   is itself a gracefully closed window, that one is reopened instead.
   Otherwise reopens the most recently closed window. Moving a gracefully
   closed window out of its grace workspace also reopens it.
-- <kbd>SUPER</kbd>+<kbd>DELETE</kbd>: toggle the grace workspace, to look at
-  the windows waiting there. Press it again (or switch to a regular workspace)
-  to hide it.
+- <kbd>SUPER</kbd>+<kbd>ALT</kbd>+<kbd>W</kbd>: toggle the grace workspace,
+  to look at the windows waiting there. Press it again (or switch to a regular
+  workspace) to hide it.
 - <kbd>SUPER</kbd>+<kbd>SHIFT</kbd>+<kbd>CTRL</kbd>+<kbd>W</kbd>: close
   window, for real, immediately. It can not be reopened again.
 - **Grace period**: time to reopen gracefully closed window before it gets
@@ -35,7 +35,7 @@ one-minute reopen grace period until it gets closed for real:
   window lands on the scratchpad instead of the workspace underneath it.
 - **Bar indicator**: next to the workspace numbers, one capital letter for
   every special workspace that currently holds windows: `G` for
-  `special:grace`, `M` for `special:minimize`, `S` for
+  `special:grace`, `M` for `special:minimized`, `S` for
   `special:scratchpad`, and the first letter of any other `special:<name>`.
   A letter disappears when its workspace becomes empty, and clicking it
   toggles that workspace.
@@ -157,16 +157,16 @@ plugged in or out.
 
 #### Example 2
 You can configure custom behaviour, like a "Minimize / Recover"
-workflow (hide on `special:minimize` with no auto-close and only a subtle look
+workflow (hide on `special:minimized` with no auto-close and only a subtle look
 change) by adding the desired keybindings to the managed block
 
 ```lua
-hl.unbind("SUPER + ALT + W")
-o.bind("SUPER + ALT + W", "Minimize window (jam.grace-window)", "omarchy-shell grace-window hide special:minimize 9e9 9 1 1")
-hl.unbind("SUPER + ALT + SHIFT + W")
-o.bind("SUPER + ALT + SHIFT + W", "Recover window (jam.grace-window)", "omarchy-shell grace-window reopen special:minimize")
-hl.unbind("SUPER + ALT + DELETE")
-o.bind("SUPER + ALT + DELETE", "Toggle minimize workspace (jam.grace-window)", hl.dsp.workspace.toggle_special("minimize"))
+hl.unbind("SUPER + M")
+o.bind("SUPER + M", "Minimize window (jam.grace-window)", "omarchy-shell grace-window hide special:minimized 9e9 9 1 1")
+hl.unbind("SUPER + SHIFT + M")
+o.bind("SUPER + SHIFT + M", "Recover window (jam.grace-window)", "omarchy-shell grace-window reopen special:minimized")
+hl.unbind("SUPER + ALT + M")
+o.bind("SUPER + ALT + M", "Toggle minimize workspace (jam.grace-window)", hl.dsp.workspace.toggle_special("minimized"))
 ```
 
 Since each hide target keeps its own buffer of hidden windows, any number of

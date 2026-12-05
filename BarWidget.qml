@@ -9,7 +9,7 @@ import qs.Ui
 // A letter for every special workspace that currently holds windows, shown
 // beside the regular workspace numbers. This restores the old "0" marker the
 // grace workspace had when it was a numbered workspace: special:grace reads
-// "G", special:minimize "M", special:scratchpad "S", and so on.
+// "G", special:minimized "M", special:scratchpad "S", and so on.
 BarWidget {
   id: root
   moduleName: "jam.grace-window"
@@ -83,7 +83,7 @@ BarWidget {
     return String(value).replace(/\\/g, "\\\\").replace(/"/g, "\\\"")
   }
 
-  // A click toggles the workspace, the way SUPER + DELETE shows the grace
+  // A click toggles the workspace, the way SUPER + ALT + W shows the grace
   // workspace and switching away hides it again.
   function toggleSpecial(name) {
     if (!root.bar) return
